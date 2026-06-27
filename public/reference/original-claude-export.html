@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,16..72,400;0,16..72,500;1,16..72,400;1,16..72,500&amp;display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:#0d0d0d; }
+  ::selection{ background:var(--accent,#C9A84C); color:#0d0d0d; }
+  @keyframes revealUp{ from{ opacity:0; transform:translateY(34px); } to{ opacity:1; transform:translateY(0); } }
+  @keyframes driftGlow{ 0%{ transform:translate3d(0,0,0) scale(1); opacity:.85; } 50%{ transform:translate3d(-4%,-6%,0) scale(1.08); opacity:1; } 100%{ transform:translate3d(0,0,0) scale(1); opacity:.85; } }
+  @keyframes pulseDot{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:.35; transform:scale(.82); } }
+  @keyframes feedIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
+  @keyframes feedOut{ from{ opacity:1; transform:translateY(0); } to{ opacity:0; transform:translateY(-10px); } }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } html{ scroll-behavior:auto; } }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+<div style="--accent:{{ accent }}; background:#0d0d0d; color:#f1ede4; font-family:'Space Grotesk',system-ui,sans-serif; width:100%; min-height:100vh; position:relative; overflow:hidden;">
+
+  <!-- ===== NAV ===== -->
+  <nav style="position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:22px max(28px,4vw); background:rgba(13,13,13,0.72); backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,0.06);">
+    <a href="#top" style="font-weight:700; font-size:21px; letter-spacing:-0.02em; color:#f1ede4; text-decoration:none;">Kavlane<span style="color:var(--accent,#C9A84C);">.</span></a>
+    <div style="display:flex; gap:38px; align-items:center; font-size:14.5px; letter-spacing:0.01em;">
+      <a href="#services" style="color:#c4bdb0; text-decoration:none;" style-hover="color:#f1ede4">Services</a>
+      <a href="#how" style="color:#c4bdb0; text-decoration:none;" style-hover="color:#f1ede4">How It Works</a>
+      <a href="#cases" style="color:#c4bdb0; text-decoration:none;" style-hover="color:#f1ede4">Case Studies</a>
+      <a href="#reviews" style="color:#c4bdb0; text-decoration:none;" style-hover="color:#f1ede4">Testimonials</a>
+    </div>
+    <a href="#book" style="display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border:1px solid rgba(255,255,255,0.28); border-radius:100px; color:#f1ede4; text-decoration:none; font-size:14.5px; font-weight:500; transition:all .2s;" style-hover="border-color:var(--accent,#C9A84C); color:var(--accent,#C9A84C)">Book a call</a>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="top" style="position:relative; min-height:100vh; display:grid; grid-template-columns:1.05fr 0.95fr;">
+    <div style="position:relative; display:flex; flex-direction:column; justify-content:flex-end; padding:0 max(28px,4vw) 9vh; overflow:hidden;">
+      <image-slot id="hero-portrait" shape="rect" fit="cover" placeholder="Drop cinematic portrait — dark, gold-lit, editorial" style="position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0;"></image-slot>
+      <div style="position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(13,13,13,0.32) 0%, rgba(13,13,13,0.16) 38%, rgba(13,13,13,0.94) 100%), linear-gradient(90deg, rgba(13,13,13,0.80), rgba(13,13,13,0.05) 66%);"></div>
+      <div style="position:relative; z-index:3; max-width:760px; width:100%;">
+        <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:30px; font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:#8e887b; animation:revealUp .7s cubic-bezier(.22,.61,.36,1) backwards; animation-delay:.05s;">
+          <span style="width:7px; height:7px; background:var(--accent,#C9A84C); border-radius:50%; display:inline-block; animation:pulseDot 2.4s ease-in-out infinite;"></span>
+          Cold outreach &amp; sales agency
+        </div>
+        <h1 style="font-size:clamp(2.8rem,6.2vw,5.6rem); line-height:0.98; letter-spacing:-0.035em; font-weight:600; max-width:13ch; animation:revealUp .8s cubic-bezier(.22,.61,.36,1) backwards; animation-delay:.1s;">
+          We fill your pipeline. <span style="font-family:'Newsreader',serif; font-style:italic; font-weight:400; color:var(--accent,#C9A84C);">You close</span> the deals.
+        </h1>
+        <p style="margin-top:28px; font-size:clamp(1rem,1.5vw,1.25rem); line-height:1.55; color:#b3aca0; max-width:50ch; animation:revealUp .8s cubic-bezier(.22,.61,.36,1) backwards; animation-delay:.18s;">
+          Predictable, high-intent meetings booked straight onto your calendar — built on outreach systems that actually land and convert.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:38px; animation:revealUp .8s cubic-bezier(.22,.61,.36,1) backwards; animation-delay:.26s;">
+          <a href="#book" style="display:inline-flex; align-items:center; gap:10px; padding:16px 28px; background:var(--accent,#C9A84C); color:#0d0d0d; text-decoration:none; border-radius:8px; font-weight:600; font-size:16px; transition:transform .2s;" style-hover="transform:translateY(-2px)">Book a call <span style="font-size:18px;">→</span></a>
+          <a href="#" style="display:inline-flex; align-items:center; gap:12px; padding:16px 24px; border:1px solid rgba(255,255,255,0.22); border-radius:100px; color:#f1ede4; text-decoration:none; font-weight:500; font-size:16px; transition:all .2s; background:rgba(255,255,255,0.02);" style-hover="border-color:#f1ede4; background:rgba(255,255,255,0.05)">
+            <span style="width:30px; height:30px; border-radius:50%; background:var(--accent,#C9A84C); display:inline-flex; align-items:center; justify-content:center;">
+              <span style="width:0; height:0; border-top:6px solid transparent; border-bottom:6px solid transparent; border-left:9px solid #0d0d0d; margin-left:2px;"></span>
+            </span>
+            Watch the trailer
+          </a>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative; overflow:hidden; background:#0a0a0a;">
+      <div style="position:absolute; inset:0; background:repeating-linear-gradient(125deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 22px);"></div>
+      <div style="position:absolute; inset:-10%; background:radial-gradient(120% 90% at 80% 20%, rgba(201,168,76,0.20), transparent 55%); animation:driftGlow 16s ease-in-out infinite;"></div>
+      <div style="position:absolute; inset:0; background:linear-gradient(90deg, #0d0d0d 0%, rgba(13,13,13,0.2) 22%, transparent 45%);"></div>
+      <div style="box-sizing: border-box; position: absolute; left: 482px; top: 818px; display: flex; flex-direction: column; gap: 12px"></div>
+      <sc-if value="{{ liveFeed }}" hint-placeholder-val="{{ true }}">
+        
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- ===== THE PROBLEM ===== -->
+  <section style="padding:clamp(100px,16vh,180px) max(28px,4vw); border-top:1px solid rgba(255,255,255,0.06); text-align:center;">
+    <div style="max-width:880px; margin:0 auto;">
+      <div style="font-size:12.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent,#C9A84C); animation:revealUp .7s ease both; animation-timeline:view(); animation-range:entry 0% cover 24%;">The reality</div>
+      <h2 style="margin-top:26px; font-size:clamp(2.2rem,4.8vw,3.7rem); line-height:1.08; letter-spacing:-0.03em; font-weight:600; animation:revealUp .8s ease both; animation-timeline:view(); animation-range:entry 0% cover 28%;">
+        Most businesses are leaving <span style="font-family:'Newsreader',serif; font-style:italic; font-weight:400; color:var(--accent,#C9A84C);">real pipeline</span> on the table.
+      </h2>
+      <div style="margin-top:40px; display:flex; flex-direction:column; gap:18px; font-size:clamp(1.05rem,1.7vw,1.35rem); line-height:1.5; color:#a8a294;">
+        <p style="animation:revealUp .7s ease both; animation-timeline:view(); animation-range:entry 0% cover 30%;">Outreach happens in bursts — then goes quiet for weeks.</p>
+        <p style="animation:revealUp .7s ease both; animation-timeline:view(); animation-range:entry 0% cover 30%;">Hours vanish chasing leads who were never going to buy.</p>
+        <p style="animation:revealUp .7s ease both; animation-timeline:view(); animation-range:entry 0% cover 30%;">There’s no system. Just hope, and a half-empty calendar.</p>
+      </div>
+      <div style="margin:56px auto 0; width:1px; height:64px; background:linear-gradient(180deg, var(--accent,#C9A84C), transparent);"></div>
+    </div>
+  </section>
+
+  <!-- ===== STATS BAR ===== -->
+  <section style="padding:clamp(60px,9vh,100px) max(28px,4vw); background:#131211; border-top:1px solid rgba(255,255,255,0.06); border-bottom:1px solid rgba(255,255,255,0.06);">
+    <div style="max-width:1240px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:24px;">
+      <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+        <div style="text-align:center; padding:0 12px; border-right:1px solid rgba(255,255,255,0.07); animation:revealUp .8s cubic-bezier(.22,.61,.36,1) both; animation-timeline:view(); animation-range:entry 0% cover 26%;">
+          <div data-count="" data-num="{{ s.num }}" data-decimals="{{ s.decimals }}" data-prefix="{{ s.prefix }}" data-suffix="{{ s.suffix }}" style="font-family:'Newsreader',serif; font-size:clamp(2.4rem,4.6vw,3.6rem); font-weight:500; letter-spacing:-0.02em; line-height:1; color:var(--accent,#C9A84C);">{{ s.value }}</div>
+          <div style="margin-top:14px; font-size:13.5px; letter-spacing:0.04em; text-transform:uppercase; color:#a8a294;">{{ s.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS (sticky scroll) ===== -->
+  <section id="how" style="position:relative; padding:clamp(80px,10vh,130px) max(28px,4vw) clamp(60px,8vh,110px); border-top:1px solid rgba(255,255,255,0.06);">
+    <div style="max-width:1240px; margin:0 auto;">
+      <div style="margin-bottom:18px;">
+        <div style="font-size:12.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent,#C9A84C);">How it works</div>
+        <div style="margin-top:14px; width:48px; height:2px; background:var(--accent,#C9A84C);"></div>
+        <h2 style="margin-top:26px; font-size:clamp(2rem,4vw,3.2rem); font-weight:600; letter-spacing:-0.03em; max-width:16ch;">A system that runs while you <span style="font-family:'Newsreader',serif; font-style:italic; font-weight:400; color:var(--accent,#C9A84C);">close</span>.</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,0.92fr); gap:clamp(28px,5vw,72px); align-items:start;">
+        <!-- steps (clickable) -->
+        <div style="display:flex; flex-direction:column;">
+          <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+            <button data-step="{{ st.i }}" type="button" style="position:relative; text-align:left; cursor:pointer; background:none; border:none; border-top:1px solid rgba(255,255,255,0.1); padding:28px 0 28px 26px; font-family:inherit; color:inherit; opacity:0.4; transition:opacity .4s ease;">
+              <span data-step-bar style="position:absolute; left:0; top:0; width:2px; height:0%; background:var(--accent,#C9A84C); transition:height .45s ease;"></span>
+              <span style="font-family:'Space Grotesk',monospace; font-size:12.5px; letter-spacing:0.2em; color:var(--accent,#C9A84C);">STEP {{ st.num }}</span>
+              <h3 style="margin-top:14px; font-size:clamp(1.5rem,2.6vw,2.2rem); line-height:1.08; letter-spacing:-0.025em; font-weight:600; max-width:18ch;">{{ st.title }}</h3>
+              <div data-step-body style="display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s ease, margin-top .45s ease; margin-top:0;">
+                <p style="overflow:hidden; font-size:clamp(1rem,1.3vw,1.15rem); line-height:1.6; color:#a8a294; max-width:44ch;">{{ st.body }}</p>
+              </div>
+            </button>
+          </sc-for>
+          <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:30px; margin-top:4px;">
+            <a href="#book" style="display:inline-flex; align-items:center; gap:10px; font-size:17px; color:var(--accent,#C9A84C); text-decoration:none; font-weight:500;" style-hover="gap:15px">Want to see this working for your business? <span>→</span></a>
+          </div>
+        </div>
+        <!-- visual -->
+        <div style="position:sticky; top:18vh;">
+          <div style="position:relative; aspect-ratio:4/5; border:1px solid rgba(255,255,255,0.08); border-radius:16px; overflow:hidden; background:#0a0a0a;">
+            <div style="position:absolute; inset:0; background-image:radial-gradient(circle, rgba(201,168,76,0.22) 1px, transparent 1.6px); background-size:26px 26px;"></div>
+            <div style="position:absolute; inset:-20%; background:radial-gradient(60% 50% at 50% 40%, rgba(201,168,76,0.18), transparent 60%); animation:driftGlow 14s ease-in-out infinite;"></div>
+            <div style="position:absolute; left:30px; top:28px; display:flex; align-items:center; gap:9px;">
+              <span style="width:8px; height:8px; border-radius:50%; background:var(--accent,#C9A84C); animation:pulseDot 2s ease-in-out infinite;"></span>
+              <span style="font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#9a9387;">Kavlane engine</span>
+            </div>
+
+            <!-- infographics -->
+            <div style="position:absolute; left:30px; right:30px; top:74px; bottom:168px;">
+
+              <!-- 0: identify buyers (filter funnel) -->
+              <div data-vis-info="0" style="position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; gap:16px; opacity:1; transition:opacity .45s ease;">
+                <div style="display:flex; flex-direction:column; gap:13px;">
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <div style="height:38px; width:100%; border-radius:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.09); display:flex; align-items:center; padding:0 14px; justify-content:space-between;">
+                      <span style="font-size:12.5px; color:#9a9387;">Total market</span><span style="font-family:'Newsreader',serif; font-size:17px; color:#c4bdb0;">12,480</span>
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:12px; padding-left:9%;">
+                    <div style="height:38px; width:91%; border-radius:8px; background:rgba(201,168,76,0.10); border:1px solid rgba(201,168,76,0.22); display:flex; align-items:center; padding:0 14px; justify-content:space-between;">
+                      <span style="font-size:12.5px; color:#bcae8e;">ICP match</span><span style="font-family:'Newsreader',serif; font-size:17px; color:#e7d9b4;">318</span>
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:12px; padding-left:20%;">
+                    <div style="height:38px; width:80%; border-radius:8px; background:var(--accent,#C9A84C); display:flex; align-items:center; padding:0 14px; justify-content:space-between;">
+                      <span style="font-size:12.5px; color:#0d0d0d; font-weight:600;">Verified &amp; ready</span><span style="font-family:'Newsreader',serif; font-size:17px; color:#0d0d0d;">290</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="font-size:11.5px; letter-spacing:0.04em; color:#7c766b; text-align:center;">Noise filtered out &mdash; only buyers worth reaching.</div>
+              </div>
+
+              <!-- 1: build the system (multi-channel sequence) -->
+              <div data-vis-info="1" style="position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; opacity:0; pointer-events:none; transition:opacity .45s ease;">
+                <div style="position:relative; padding-left:8px;">
+                  <div style="position:absolute; left:14px; top:10px; bottom:10px; width:2px; background:linear-gradient(180deg, var(--accent,#C9A84C), rgba(201,168,76,0.15));"></div>
+                  <sc-for list="{{ seqNodes }}" as="sn" hint-placeholder-count="4">
+                    <div style="position:relative; display:flex; align-items:center; gap:16px; padding:9px 0;">
+                      <span style="width:26px; height:26px; flex:none; border-radius:50%; background:#0a0a0a; border:1.5px solid var(--accent,#C9A84C); display:flex; align-items:center; justify-content:center; color:var(--accent,#C9A84C); font-size:12px;">{{ sn.icon }}</span>
+                      <div style="flex:1; height:40px; border-radius:8px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:space-between; padding:0 14px;">
+                        <span style="font-size:13px; color:#d3cdc1; font-weight:500;">{{ sn.label }}</span>
+                        <span style="font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#8e887b;">{{ sn.when }}</span>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <!-- 2: run everything (live ops) -->
+              <div data-vis-info="2" style="position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; gap:15px; opacity:0; pointer-events:none; transition:opacity .45s ease;">
+                <sc-for list="{{ inboxes }}" as="ib" hint-placeholder-count="3">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:7px;">
+                      <span style="font-size:12px; color:#9a9387;">{{ ib.name }}</span>
+                      <span style="font-size:12px; color:#bcae8e;">{{ ib.sent }}</span>
+                    </div>
+                    <div style="height:7px; border-radius:99px; background:rgba(255,255,255,0.08); overflow:hidden;">
+                      <div style="height:100%; width:{{ ib.pct }}; background:var(--accent,#C9A84C); border-radius:99px;"></div>
+                    </div>
+                  </div>
+                </sc-for>
+                <div style="display:flex; align-items:center; gap:10px; margin-top:4px; padding:11px 14px; border-radius:9px; border:1px solid rgba(98,192,138,0.3); background:rgba(98,192,138,0.07);">
+                  <span style="width:8px; height:8px; border-radius:50%; background:#62c08a; animation:pulseDot 1.6s ease-in-out infinite; flex:none;"></span>
+                  <span style="font-size:12.5px; color:#cfe7d8;">Replies handled automatically</span>
+                  <span style="margin-left:auto; font-family:'Newsreader',serif; font-size:17px; color:#8fd6ac;">24</span>
+                </div>
+              </div>
+
+              <!-- 3: meetings land (calendar) -->
+              <div data-vis-info="3" style="position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; gap:12px; opacity:0; pointer-events:none; transition:opacity .45s ease;">
+                <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:7px;">
+                  <sc-for list="{{ calDays }}" as="d" hint-placeholder-count="5">
+                    <div style="text-align:center; font-size:11px; letter-spacing:0.06em; color:#7c766b; padding-bottom:2px;">{{ d }}</div>
+                  </sc-for>
+                  <sc-for list="{{ calSlots }}" as="cs" hint-placeholder-count="15">
+                    <div style="height:26px; border-radius:5px; background:{{ cs.bg }}; border:1px solid {{ cs.border }}; display:flex; align-items:center; justify-content:center; font-size:9.5px; font-weight:600; color:{{ cs.color }};">{{ cs.label }}</div>
+                  </sc-for>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:center; gap:8px; font-size:12px; color:#9a9387;">
+                  <span style="width:10px; height:10px; border-radius:3px; background:var(--accent,#C9A84C);"></span>Booked meetings &mdash; straight to your calendar
+                </div>
+              </div>
+
+            </div>
+
+            <div style="position:absolute; left:30px; bottom:30px; right:30px;">
+              <div data-vis-num="" style="font-family:'Newsreader',serif; font-size:clamp(3.4rem,7vw,5.4rem); line-height:0.9; color:var(--accent,#C9A84C); transition:opacity .35s ease;">01</div>
+              <div data-vis-title="" style="margin-top:12px; font-size:18px; font-weight:500; color:#f1ede4; transition:opacity .35s ease;">We identify your exact buyers.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services" style="padding:clamp(80px,12vh,150px) max(28px,4vw); border-top:1px solid rgba(255,255,255,0.06);">
+    <div style="max-width:1240px; margin:0 auto;">
+      <div style="display:flex; align-items:baseline; gap:18px; margin-bottom:56px;">
+        <span style="font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent,#C9A84C);">What we do</span>
+        <span style="flex:1; height:1px; background:rgba(255,255,255,0.1);"></span>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px;">
+        <div style="padding:46px 42px; border:1px solid rgba(255,255,255,0.08); border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0)); transition:border-color .25s, transform .25s; animation:revealUp .85s cubic-bezier(.22,.61,.36,1) both; animation-timeline:view(); animation-range:entry 0% cover 30%;" style-hover="border-color:rgba(201,168,76,0.4); transform:translateY(-4px)">
+          <div style="color:var(--accent,#C9A84C); margin-bottom:28px;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="1.5" x2="12" y2="4.5"></line><line x1="12" y1="19.5" x2="12" y2="22.5"></line><line x1="1.5" y1="12" x2="4.5" y2="12"></line><line x1="19.5" y1="12" x2="22.5" y2="12"></line></svg>
+          </div>
+          <h3 style="font-size:26px; font-weight:600; letter-spacing:-0.02em; margin-bottom:16px;">Outreach Systems</h3>
+          <p style="font-size:16px; line-height:1.6; color:#a8a294; max-width:42ch;">Full-stack cold outreach infrastructure — domains, inboxes, sequences and copy — engineered to scale without ever burning your reputation.</p>
+        </div>
+        <div style="padding:46px 42px; border:1px solid rgba(255,255,255,0.08); border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0)); transition:border-color .25s, transform .25s; animation:revealUp .85s cubic-bezier(.22,.61,.36,1) both; animation-timeline:view(); animation-range:entry 0% cover 30%;" style-hover="border-color:rgba(201,168,76,0.4); transform:translateY(-4px)">
+          <div style="color:var(--accent,#C9A84C); margin-bottom:28px;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5h18l-7 8.2V20l-4 2v-9.3z"></path></svg>
+          </div>
+          <h3 style="font-size:26px; font-weight:600; letter-spacing:-0.02em; margin-bottom:16px;">Pipeline Management</h3>
+          <p style="font-size:16px; line-height:1.6; color:#a8a294; max-width:42ch;">We manage your entire top of funnel — qualifying, nurturing and routing every reply — so your team only ever speaks to ready buyers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHO THIS IS FOR ===== -->
+  <section style="padding:clamp(80px,12vh,150px) max(28px,4vw); border-top:1px solid rgba(255,255,255,0.06);">
+    <div style="max-width:1240px; margin:0 auto;">
+      <div style="margin-bottom:60px; max-width:20ch;">
+        <span style="font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent,#C9A84C);">Fit</span>
+        <h2 style="margin-top: 18px; font-size: clamp(2rem,4vw,3.2rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; width: 254px; height: 296px">We work with a <span style="font-family:'Newsreader',serif; font-style:italic; font-weight:400; color:var(--accent,#C9A84C);">specific</span> type of business.</h2>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px;">
+        <div style="padding:42px 40px; border:1px solid rgba(201,168,76,0.28); border-radius:14px; background:linear-gradient(180deg, rgba(201,168,76,0.05), rgba(255,255,255,0));">
+          <div style="font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent,#C9A84C); margin-bottom:26px;">This is for you if…</div>
+          <sc-for list="{{ forList }}" as="f" hint-placeholder-count="4">
+            <div style="display:flex; gap:14px; align-items:flex-start; padding:15px 0; border-top:1px solid rgba(255,255,255,0.07); font-size:16.5px; color:#e7e2d6;">
+              <span style="color:var(--accent,#C9A84C); flex:none; margin-top:2px;">✓</span>
+              <span>{{ f }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="padding:42px 40px; border:1px solid rgba(255,255,255,0.08); border-radius:14px;">
+          <div style="font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:#7c766b; margin-bottom:26px;">It’s not for you if…</div>
+          <sc-for list="{{ notList }}" as="n" hint-placeholder-count="4">
+            <div style="display:flex; gap:14px; align-items:flex-start; padding:15px 0; border-top:1px solid rgba(255,255,255,0.07); font-size:16.5px; color:#8c867a;">
+              <span style="flex:none; margin-top:2px;">×</span>
+              <span>{{ n }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CASE STUDIES ===== -->
+  <section id="cases" style="padding:clamp(80px,12vh,150px) max(28px,4vw); border-top:1px solid rgba(255,255,255,0.06);">
+    <div style="max-width:1240px; margin:0 auto;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:56px;">
+        <div>
+          <span style="font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent,#C9A84C);">Results</span>
+          <h2 style="margin-top:18px; font-size:clamp(2rem,4vw,3.2rem); font-weight:600; letter-spacing:-0.03em;">Evidence, not adjectives.</h2>
+        </div>
+        <span style="font-size:14px; color:#8e887b; padding-bottom:8px;">Selected — 2024–25</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px;">
+        <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
+          <a href="#" style="text-decoration:none; color:inherit; display:block; border:1px solid rgba(255,255,255,0.08); border-radius:14px; overflow:hidden; background:rgba(255,255,255,0.015); transition:transform .25s, border-color .25s; animation:revealUp .85s cubic-bezier(.22,.61,.36,1) both; animation-timeline:view(); animation-range:entry 0% cover 30%;" style-hover="transform:translateY(-4px); border-color:rgba(255,255,255,0.18)">
+            <div style="position:relative; aspect-ratio:4/3; background:#0a0a0a; overflow:hidden;">
+              <div style="position:absolute; inset:0; background:repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 16px);"></div>
+              <div style="position:absolute; inset:0; background:radial-gradient(90% 80% at 70% 30%, rgba(201,168,76,0.16), transparent 60%);"></div>
+              <div style="position:absolute; left:22px; top:20px; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#9a9387;">{{ c.tag }}</div>
+              <div style="position:absolute; left:22px; bottom:20px; font-family:'Newsreader',serif; font-size:34px; font-weight:500; letter-spacing:-0.02em; color:var(--accent,#C9A84C);">{{ c.stat }}</div>
+            </div>
+            <div style="padding:22px 24px; display:flex; align-items:center; justify-content:space-between; gap:14px;">
+              <div style="font-size:15px; color:#a8a294; line-height:1.45;">{{ c.outcome }}</div>
+              <span style="color:var(--accent,#C9A84C); font-size:18px; flex:none;">→</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section id="reviews" style="padding:clamp(80px,12vh,150px) max(28px,4vw); border-top:1px solid rgba(255,255,255,0.06);">
+    <div style="max-width:1240px; margin:0 auto;">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:56px;">
+        <div>
+          <span style="font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent,#C9A84C);">What clients say</span>
+          <h2 style="margin-top:18px; font-size:clamp(2rem,4vw,3.2rem); font-weight:600; letter-spacing:-0.03em;">Words from full calendars.</h2>
+        </div>
+        <a href="#" style="font-size:15px; color:var(--accent,#C9A84C); text-decoration:none; padding-bottom:8px; display:inline-flex; align-items:center; gap:7px; white-space:nowrap;" style-hover="gap:11px">Read all reviews <span>→</span></a>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px;">
+        <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+          <div style="padding:38px 34px; border:1px solid {{ r.border }}; border-radius:14px; background:{{ r.bg }}; display:flex; flex-direction:column; animation:revealUp .85s cubic-bezier(.22,.61,.36,1) both; animation-timeline:view(); animation-range:entry 0% cover 30%;">
+            <div style="font-family:'Newsreader',serif; font-size:64px; line-height:0.6; color:var(--accent,#C9A84C); height:34px;">“</div>
+            <p style="font-size:16.5px; line-height:1.6; color:#d3cdc1; margin:18px 0 30px; flex:1;">{{ r.quote }}</p>
+            <div style="display:flex; align-items:center; gap:14px; padding-top:22px; border-top:1px solid rgba(255,255,255,0.08);">
+              <span style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg, rgba(201,168,76,0.4), rgba(255,255,255,0.08)); display:inline-flex; align-items:center; justify-content:center; font-weight:600; font-size:15px; color:#f1ede4;">{{ r.initials }}</span>
+              <div>
+                <div style="font-size:15px; font-weight:600;">{{ r.name }}</div>
+                <div style="font-size:13.5px; color:#8e887b; margin-top:2px;">{{ r.role }}</div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ / OBJECTIONS ===== -->
+  <section id="faq" style="padding:clamp(80px,12vh,150px) max(28px,4vw); border-top:1px solid rgba(255,255,255,0.06);">
+    <div style="max-width:1240px; margin:0 auto; display:grid; grid-template-columns:0.8fr 1.2fr; gap:clamp(40px,6vw,90px);">
+      <div>
+        <span style="font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent,#C9A84C);">You might be thinking</span>
+        <h2 style="margin-top:18px; font-size:clamp(2rem,4vw,3.2rem); font-weight:600; letter-spacing:-0.03em;">We’ve heard <span style="font-family:'Newsreader',serif; font-style:italic; font-weight:400; color:var(--accent,#C9A84C);">every</span> objection.</h2>
+        <p style="margin-top:22px; font-size:16px; line-height:1.6; color:#a8a294; max-width:34ch;">And we have a straight answer for each one. Still unsure? Book a call and ask us directly.</p>
+      </div>
+      <div>
+        <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+          <div data-faq="" data-open="0" style="border-top:1px solid rgba(255,255,255,0.1);">
+            <button data-faq-q="" style="width:100%; background:none; border:none; cursor:pointer; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:26px 2px; color:#f1ede4; font-family:inherit;">
+              <span style="font-size:18.5px; font-weight:600; letter-spacing:-0.01em;">{{ f.q }}</span>
+              <span data-faq-icon="" style="font-size:24px; line-height:1; color:var(--accent,#C9A84C); flex:none; font-weight:400;">+</span>
+            </button>
+            <div data-faq-a="" style="max-height:0; opacity:0; overflow:hidden; transition:max-height .4s ease, opacity .4s ease;">
+              <div data-faq-line="" style="width:0; height:2px; background:var(--accent,#C9A84C); transition:width .4s ease; margin-bottom:18px;"></div>
+              <p style="font-size:16px; line-height:1.65; color:#a8a294; padding-bottom:28px; max-width:54ch;">{{ f.a }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section id="book" style="position:relative; padding:clamp(100px,16vh,180px) max(28px,4vw); text-align:center; background:#0a0a0a; border-top:1px solid rgba(255,255,255,0.06); overflow:hidden;">
+    <div style="position:absolute; inset:0; background:radial-gradient(60% 110% at 50% 0%, rgba(201,168,76,0.14), transparent 60%);"></div>
+    <div style="position:relative; max-width:860px; margin:0 auto;">
+      <div style="font-size:12.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent,#C9A84C);">Ready to grow</div>
+      <h2 style="margin-top:24px; font-size:clamp(2.6rem,6vw,5rem); line-height:1.0; letter-spacing:-0.035em; font-weight:600;">Let’s build your <span style="font-family:'Newsreader',serif; font-style:italic; font-weight:400; color:var(--accent,#C9A84C);">pipeline.</span></h2>
+      <p style="margin-top:24px; font-size:clamp(1rem,1.5vw,1.2rem); color:#a8a294;">15-minute strategy call · No obligation · We’ll tell you if we’re not the right fit.</p>
+      <a href="#" style="display:inline-flex; align-items:center; gap:12px; margin-top:40px; padding:19px 40px; background:var(--accent,#C9A84C); color:#0d0d0d; text-decoration:none; border-radius:9px; font-weight:600; font-size:18px; transition:transform .2s;" style-hover="transform:translateY(-2px)">Book a call <span style="font-size:20px;">→</span></a>
+      <div style="margin-top:48px; display:flex; justify-content:center; gap:clamp(28px,5vw,64px); flex-wrap:wrap;">
+        <sc-for list="{{ reassure }}" as="ra" hint-placeholder-count="3">
+          <div style="display:flex; align-items:center; gap:10px; font-size:14.5px; color:#c4bdb0;">
+            <span style="color:var(--accent,#C9A84C);">✓</span>{{ ra }}
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="padding:48px max(28px,4vw) 34px;">
+    <div style="max-width:1240px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; padding-bottom:30px; border-bottom:1px solid rgba(255,255,255,0.07);">
+      <a href="#top" style="font-weight:700; font-size:20px; letter-spacing:-0.02em; color:#f1ede4; text-decoration:none;">Kavlane<span style="color:var(--accent,#C9A84C);">.</span></a>
+      <div style="display:flex; gap:30px; font-size:14px;">
+        <a href="#services" style="color:#9a9387; text-decoration:none;" style-hover="color:#f1ede4">Services</a>
+        <a href="#how" style="color:#9a9387; text-decoration:none;" style-hover="color:#f1ede4">How It Works</a>
+        <a href="#cases" style="color:#9a9387; text-decoration:none;" style-hover="color:#f1ede4">Case Studies</a>
+        <a href="#reviews" style="color:#9a9387; text-decoration:none;" style-hover="color:#f1ede4">Testimonials</a>
+      </div>
+      <div style="display:flex; gap:14px;">
+        <a href="#" aria-label="LinkedIn" style="width:38px; height:38px; border:1px solid rgba(255,255,255,0.14); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#c4bdb0; text-decoration:none;" style-hover="border-color:var(--accent,#C9A84C); color:var(--accent,#C9A84C)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.25 8.25h4.5V24h-4.5zM8.25 8.25h4.3v2.15h.06c.6-1.14 2.07-2.34 4.26-2.34 4.56 0 5.4 3 5.4 6.9V24h-4.5v-6.98c0-1.66-.03-3.8-2.32-3.8-2.32 0-2.68 1.81-2.68 3.68V24h-4.5z"></path></svg>
+        </a>
+        <a href="#" aria-label="X" style="width:38px; height:38px; border:1px solid rgba(255,255,255,0.14); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#c4bdb0; text-decoration:none;" style-hover="border-color:var(--accent,#C9A84C); color:var(--accent,#C9A84C)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2h3.3l-7.2 8.24L23.5 22h-6.6l-5.18-6.77L5.8 22H2.5l7.7-8.8L1.5 2h6.77l4.68 6.19zm-1.16 18h1.83L7.34 3.9H5.38z"></path></svg>
+        </a>
+        <a href="#" aria-label="Email" style="width:38px; height:38px; border:1px solid rgba(255,255,255,0.14); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; color:#c4bdb0; text-decoration:none;" style-hover="border-color:var(--accent,#C9A84C); color:var(--accent,#C9A84C)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="M3 6l9 6.5L21 6"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div style="max-width:1240px; margin:22px auto 0; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px; color:#7c766b;">
+      <span>© 2026 Kavlane. All rights reserved.</span>
+      <span>Cold outreach &amp; sales agency</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:3200},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C9A84C&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#C9A84C&quot;,&quot;#B98A3C&quot;,&quot;#A8B06A&quot;,&quot;#C98A6A&quot;]},&quot;liveFeed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Hero&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this._timers = [];
+    this._ios = [];
+    this._accent = this.props.accent ?? '#C9A84C';
+    this._reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.initCounters();
+    this.initFeed();
+    this.initSteps();
+    this.initFaq();
+  }
+
+  componentWillUnmount() {
+    (this._timers || []).forEach(t => clearInterval(t));
+    (this._ios || []).forEach(io => io.disconnect());
+  }
+
+  initCounters() {
+    const els = Array.from(document.querySelectorAll('[data-count]'));
+    if (!els.length) return;
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const fmt = (el, v) => {
+      const dec = parseInt(el.getAttribute('data-decimals')) || 0;
+      el.textContent = (el.getAttribute('data-prefix') || '') + v.toFixed(dec) + (el.getAttribute('data-suffix') || '');
+    };
+    const run = el => {
+      const target = parseFloat(el.getAttribute('data-num'));
+      if (this._reduce) { fmt(el, target); return; }
+      const dur = 1500, start = performance.now();
+      const tick = now => {
+        const p = Math.min(1, (now - start) / dur);
+        fmt(el, target * ease(p));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    els.forEach(el => io.observe(el));
+    this._ios.push(io);
+  }
+
+  initFeed() {
+    const wrap = document.querySelector('[data-feed]');
+    const counter = document.querySelector('[data-feed-count]');
+    if (!wrap) return;
+    const events = [
+      ['Meeting booked', 'Veridian Health', '#62c08a'],
+      ['Reply received', 'Atlas Freight', '#C9A84C'],
+      ['Call confirmed', 'Northwind', '#62c08a'],
+      ['New lead qualified', 'Lumen Labs', '#C9A84C'],
+      ['Demo scheduled', 'Forge Systems', '#62c08a'],
+      ['Reply received', 'Cedar &amp; Co', '#C9A84C'],
+    ];
+    let n = 0, count = 128;
+    const add = () => {
+      const ev = events[n % events.length]; n++;
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex; align-items:center; gap:10px; font-size:13px;';
+      row.style.animation = this._reduce ? 'none' : 'feedIn .5s ease both';
+      row.innerHTML = '<span style="width:6px;height:6px;border-radius:50%;background:' + ev[2] + ';flex:none;"></span>' +
+        '<span style="color:#d3cdc1;font-weight:500;">' + ev[0] + '</span>' +
+        '<span style="color:#7c766b;margin-left:auto;white-space:nowrap;">' + ev[1] + '</span>';
+      wrap.insertBefore(row, wrap.firstChild);
+      const extra = Array.from(wrap.children).slice(3).filter(el => !el.hasAttribute('data-dying'));
+      extra.forEach(last => {
+        if (this._reduce) { last.remove(); }
+        else { last.setAttribute('data-dying', '1'); last.style.animation = 'feedOut .4s ease both'; setTimeout(() => last.remove(), 380); }
+      });
+      if (counter) { count += Math.floor(Math.random() * 2) + 1; counter.textContent = count; }
+    };
+    add(); add(); add();
+    if (this._reduce) return;
+    const t = setInterval(add, 2800);
+    this._timers.push(t);
+  }
+
+  initSteps() {
+    const steps = Array.from(document.querySelectorAll('[data-step]'));
+    const visNum = document.querySelector('[data-vis-num]');
+    const visTitle = document.querySelector('[data-vis-title]');
+    if (!steps.length) return;
+    const titles = [
+      'We identify your exact buyers.',
+      'We build the outreach system.',
+      'We run everything.',
+      'Meetings land. You close.',
+    ];
+    let active = 0;
+    const setActive = (i) => {
+      active = i;
+      steps.forEach((s, k) => {
+        const on = k === i;
+        s.style.opacity = on ? '1' : '0.4';
+        const bar = s.querySelector('[data-step-bar]');
+        const body = s.querySelector('[data-step-body]');
+        if (bar) bar.style.height = on ? '100%' : '0%';
+        if (body) { body.style.gridTemplateRows = on ? '1fr' : '0fr'; body.style.marginTop = on ? '18px' : '0'; }
+      });
+      if (visNum) visNum.textContent = '0' + (i + 1);
+      if (visTitle) visTitle.textContent = titles[i] || '';
+      document.querySelectorAll('[data-vis-info]').forEach(el => {
+        const on = parseInt(el.getAttribute('data-vis-info')) === i;
+        el.style.opacity = on ? '1' : '0';
+        el.style.pointerEvents = on ? 'auto' : 'none';
+      });
+    };
+    const advance = () => setActive((active + 1) % steps.length);
+    const startAuto = () => {
+      if (this._reduce) return;
+      clearInterval(this._stepTimer);
+      this._stepTimer = setInterval(advance, 3800);
+      this._timers.push(this._stepTimer);
+    };
+    steps.forEach((s, k) => {
+      s.addEventListener('click', () => { setActive(k); startAuto(); });
+      s.addEventListener('mouseenter', () => { setActive(k); clearInterval(this._stepTimer); });
+      s.addEventListener('mouseleave', startAuto);
+    });
+    setActive(0);
+    startAuto();
+  }
+
+  initFaq() {
+    const items = Array.from(document.querySelectorAll('[data-faq]'));
+    if (!items.length) return;
+    const close = (it) => {
+      it.setAttribute('data-open', '0');
+      const a = it.querySelector('[data-faq-a]');
+      const line = it.querySelector('[data-faq-line]');
+      const icon = it.querySelector('[data-faq-icon]');
+      if (a) { a.style.maxHeight = '0px'; a.style.opacity = '0'; }
+      if (line) line.style.width = '0px';
+      if (icon) icon.textContent = '+';
+    };
+    const open = (it) => {
+      it.setAttribute('data-open', '1');
+      const a = it.querySelector('[data-faq-a]');
+      const line = it.querySelector('[data-faq-line]');
+      const icon = it.querySelector('[data-faq-icon]');
+      if (a) { a.style.maxHeight = a.scrollHeight + 'px'; a.style.opacity = '1'; }
+      if (line) line.style.width = '48px';
+      if (icon) icon.textContent = '\u2013';
+    };
+    items.forEach(it => {
+      const btn = it.querySelector('[data-faq-q]');
+      btn.addEventListener('click', () => {
+        const isOpen = it.getAttribute('data-open') === '1';
+        items.forEach(o => { if (o !== it) close(o); });
+        if (isOpen) close(it); else open(it);
+      });
+    });
+    open(items[0]);
+  }
+
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#C9A84C',
+      liveFeed: this.props.liveFeed ?? true,
+      stats: [
+        { value: '127+', num: 127, decimals: 0, prefix: '', suffix: '+', label: 'Clients served' },
+        { value: '$4.2M', num: 4.2, decimals: 1, prefix: '$', suffix: 'M', label: 'Pipeline generated' },
+        { value: '34%', num: 34, decimals: 0, prefix: '', suffix: '%', label: 'Avg reply rate' },
+        { value: '3x', num: 3, decimals: 0, prefix: '', suffix: 'x', label: 'Avg ROI' },
+      ],
+      steps: [
+        { i: 0, num: '01', title: 'We identify your exact buyers.', body: 'Laser-targeted prospect lists built around your ICP — verified contacts, zero noise.' },
+        { i: 1, num: '02', title: 'We build the outreach system.', body: 'Multi-channel sequences engineered to start real conversations. Cold email is one part of a precision system — never a spray-and-pray blast.' },
+        { i: 2, num: '03', title: 'We run everything.', body: 'Sending, follow-ups, replies, inbox management — fully handled. You never touch a cold prospect.' },
+        { i: 3, num: '04', title: 'Meetings land. You close.', body: 'Qualified calls booked straight to your calendar. We keep the pipeline full while you focus on revenue.' },
+      ],
+      forList: [
+        'B2B founders who want pipeline on autopilot',
+        'Sales teams that need consistent qualified meetings',
+        'Agencies ready to scale beyond referrals',
+        'Businesses doing \u00A320k\u2013\u00A3500k / month',
+      ],
+      notList: [
+        'Anyone expecting overnight results',
+        'Teams not ready (or able) to close',
+        'Companies without a clearly defined offer',
+        'Businesses chasing the cheapest option',
+      ],
+      cases: [
+        { tag: 'SaaS Founder', stat: '23 meetings', outcome: 'Cold outreach system built from zero in 6 weeks.' },
+        { tag: 'B2B Agency', stat: '$1.8M', outcome: 'Multi-channel pipeline sourced in Q2, replacing referral reliance.' },
+        { tag: 'Logistics', stat: '34% reply', outcome: 'Verified lists + inbox infrastructure across 12k contacts.' },
+      ],
+      reviews: [
+        { quote: 'They booked us 27 qualified calls in the first month. Our closers finally have a full calendar.', initials: 'MR', name: 'Maya Reyes', role: 'VP Sales, Northwind', border: 'rgba(255,255,255,0.08)', bg: 'rgba(255,255,255,0.015)' },
+        { quote: 'Deliverability was our wall for two years. Kavlane rebuilt the whole system and our reply rate tripled.', initials: 'DK', name: 'Daniel K\u00F6', role: 'Founder, Atlas Freight', border: 'rgba(201,168,76,0.45)', bg: 'linear-gradient(180deg, rgba(201,168,76,0.07), rgba(255,255,255,0))' },
+        { quote: 'It feels like an in-house SDR team without the overhead. Clean pipeline, real revenue.', initials: 'SP', name: 'Sara Patel', role: 'CRO, Veridian Health', border: 'rgba(255,255,255,0.08)', bg: 'rgba(255,255,255,0.015)' },
+      ],
+      faqs: [
+        { q: 'Will this damage my domain reputation?', a: 'No. We send from dedicated secondary domains with full warm-up, monitoring and volume controls — your primary domain is never touched or put at risk.' },
+        { q: 'We\u2019ve tried cold email before and it didn\u2019t work.', a: 'Most cold email fails on targeting and infrastructure, not the channel itself. We rebuild both from scratch and run it as a managed system — not a one-off blast.' },
+        { q: 'How long until we see results?', a: 'Infrastructure warms over the first 2\u20133 weeks; most clients see their first qualified meetings inside 30 days, with momentum compounding from there.' },
+        { q: 'Do you work with our industry?', a: 'We work across B2B — SaaS, agencies, professional services, logistics and more. If you have a clear offer and a buyer worth reaching, we can build for it.' },
+        { q: 'What makes this different from what we\u2019ve tried?', a: 'We don\u2019t hand you software and walk away. Lists, copy, sending, replies and booked meetings are fully done-for-you and owned end to end.' },
+      ],
+      seqNodes: [
+        { icon: '\u2709', label: 'Cold email', when: 'Day 1' },
+        { icon: 'in', label: 'LinkedIn touch', when: 'Day 2' },
+        { icon: '\u21BB', label: 'Smart follow-up', when: 'Day 4' },
+        { icon: '\u2713', label: 'Reply detected', when: 'Live' },
+      ],
+      inboxes: [
+        { name: 'Inbox cluster A', sent: '820 sent', pct: '82%' },
+        { name: 'Inbox cluster B', sent: '610 sent', pct: '61%' },
+        { name: 'Inbox cluster C', sent: '940 sent', pct: '94%' },
+      ],
+      calDays: ['M', 'T', 'W', 'T', 'F'],
+      calSlots: (() => {
+        const booked = { 2: 1, 6: 1, 9: 1, 12: 1, 13: 1 };
+        return Array.from({ length: 15 }, (_, k) => booked[k]
+          ? { bg: 'var(--accent,#C9A84C)', border: 'var(--accent,#C9A84C)', color: '#0d0d0d', label: 'Call' }
+          : { bg: 'rgba(255,255,255,0.04)', border: 'rgba(255,255,255,0.07)', color: 'transparent', label: '·' });
+      })(),
+      reassure: ['No long contracts', 'Results in 30 days', 'Fully done-for-you'],
+    };
+  }
+}
+</script>
+</body>
+</html>
